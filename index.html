@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>בן מיכאל | אימון אישי ליציאה מהארון</title>
+  <meta name="description" content="אימון אישי ודיסקרטי עם בן מיכאל למי שמרגיש שהגיע הזמן לדבר, להבין, לתכנן ולצאת מהארון בקצב שנכון לו.">
+  <style>
+    :root {
+      --ink: #171515;
+      --muted: #665f58;
+      --paper: #fffaf2;
+      --surface: #ffffff;
+      --sage: #7e9b8e;
+      --sage-dark: #375448;
+      --clay: #c46f4f;
+      --sand: #f2dfc5;
+      --line: #e3d4c1;
+      --shadow: 0 24px 60px rgb(55 42 31 / 14%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 12%, rgb(196 111 79 / 16%), transparent 28rem),
+        linear-gradient(135deg, #fff7ea 0%, #f6ead8 46%, #eef3ef 100%);
+      font-family: "Noto Sans Hebrew", "Heebo", "Assistant", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgb(55 84 72 / 12%);
+      background: rgb(255 250 242 / 88%);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 14px 0;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--sage-dark);
+      font-weight: 900;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: #fff;
+      background: var(--sage-dark);
+      box-shadow: 0 14px 28px rgb(55 84 72 / 22%);
+    }
+
+    .button-secondary {
+      color: var(--sage-dark);
+      border-color: rgb(55 84 72 / 25%);
+      background: rgb(255 255 255 / 72%);
+    }
+
+    .hero {
+      position: relative;
+      padding: 76px 0 54px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -8vw -120px auto;
+      width: 54vw;
+      max-width: 720px;
+      height: 360px;
+      background:
+        repeating-linear-gradient(135deg, rgb(55 84 72 / 10%) 0 2px, transparent 2px 18px);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .hero-inner,
+    .section-inner {
+      position: relative;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
+      align-items: center;
+      gap: 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin: 0 0 20px;
+      padding: 8px 14px;
+      border: 1px solid rgb(55 84 72 / 18%);
+      border-radius: 999px;
+      color: var(--sage-dark);
+      background: rgb(255 255 255 / 62%);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 22px;
+      font-size: clamp(2.75rem, 8vw, 5.75rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin-bottom: 28px;
+      color: #3f3934;
+      font-size: clamp(1.12rem, 2vw, 1.45rem);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 26px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 720px;
+      overflow: hidden;
+      border: 1px solid rgb(55 84 72 / 14%);
+      border-radius: 8px;
+      background: rgb(255 255 255 / 68%);
+      box-shadow: 0 18px 44px rgb(55 42 31 / 8%);
+    }
+
+    .trust-item {
+      padding: 16px 18px;
+      border-inline-start: 1px solid rgb(55 84 72 / 12%);
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .trust-item:first-child {
+      border-inline-start: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.06rem;
+    }
+
+    .portrait-wrap {
+      position: relative;
+    }
+
+    .portrait {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      border: 10px solid #fff;
+      border-radius: 8px;
+      background: var(--sand);
+      box-shadow: var(--shadow);
+      transform: rotate(-1.4deg);
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .quote-card {
+      position: absolute;
+      right: -20px;
+      bottom: 26px;
+      width: min(360px, 86%);
+      padding: 22px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--sage-dark);
+      box-shadow: 0 20px 40px rgb(23 21 21 / 20%);
+    }
+
+    .quote-card p {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 74px 0;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--clay);
+      font-weight: 900;
+    }
+
+    h2 {
+      max-width: 780px;
+      margin-bottom: 24px;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .text-panel {
+      padding: 30px;
+      border: 1px solid rgb(55 84 72 / 14%);
+      border-radius: 8px;
+      background: rgb(255 255 255 / 66%);
+      box-shadow: 0 18px 42px rgb(55 42 31 / 8%);
+    }
+
+    .text-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-list,
+    .step-list,
+    .faq-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li,
+    .step,
+    .faq-item {
+      border: 1px solid rgb(55 84 72 / 14%);
+      border-radius: 8px;
+      background: rgb(255 255 255 / 76%);
+      box-shadow: 0 16px 36px rgb(55 42 31 / 7%);
+    }
+
+    .check-list li {
+      padding: 20px 22px;
+      font-size: 1.08rem;
+    }
+
+    .check-list strong {
+      color: var(--sage-dark);
+    }
+
+    .steps {
+      background:
+        linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 52%) 100%);
+    }
+
+    .step-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step {
+      padding: 26px;
+    }
+
+    .step-number {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--clay);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .privacy-band {
+      padding: 46px 0;
+      color: #fff;
+      background: var(--sage-dark);
+    }
+
+    .privacy-band .section-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .privacy-band h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+    }
+
+    .privacy-band p {
+      margin-bottom: 0;
+      color: rgb(255 255 255 / 86%);
+      font-size: 1.14rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .about-image {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .faq-list {
+      max-width: 860px;
+    }
+
+    .faq-item {
+      padding: 24px;
+    }
+
+    .faq-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .faq-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .contact {
+      padding-bottom: 90px;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(320px, 1.06fr);
+      gap: 32px;
+      padding: 34px;
+      border: 1px solid rgb(55 84 72 / 14%);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: #fffaf5;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      padding: 26px 0;
+      border-top: 1px solid rgb(55 84 72 / 14%);
+      color: var(--muted);
+      background: rgb(255 250 242 / 72%);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split,
+      .about-grid,
+      .contact-box,
+      .privacy-band .section-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait,
+      .portrait img {
+        min-height: 430px;
+      }
+
+      .step-list {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item,
+      .trust-item:first-child {
+        border-inline-start: 0;
+        border-top: 1px solid rgb(55 84 72 / 12%);
+      }
+
+      .trust-item:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .nav-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 0 14px;
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .quote-card {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: -28px;
+      }
+
+      .portrait-wrap {
+        display: grid;
+      }
+
+      .portrait {
+        min-height: 360px;
+        transform: none;
+      }
+
+      .portrait img {
+        min-height: 360px;
+      }
+
+      .text-panel,
+      .contact-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav" aria-label="ניווט ראשי">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="בן מיכאל - חזרה לראש העמוד">
+          <span class="brand-mark">ב</span>
+          <span>בן מיכאל | החופש להיות אתה</span>
+        </a>
+        <div class="nav-actions">
+          <a class="button button-secondary" href="tel:+972525449849">שיחה קצרה</a>
+          <a class="button button-primary" href="#contact">לקביעת שיחת היכרות</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner hero-grid">
+          <div>
+            <p class="eyebrow">אימון אישי ודיסקרטי ליציאה מהארון</p>
+            <h1 id="hero-title">לא צריך לעבור את זה לבד.</h1>
+            <p class="lead">
+              אם יש בך חלק שכבר רוצה לצאת החוצה, אבל הפחד, הבושה והשאלות עדיין מחזיקים אותך בפנים,
+              בן מיכאל מלווה אותך בתהליך רגיש, מסודר ובקצב שנכון לך.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">אני רוצה לדבר עם בן</a>
+              <a class="button button-secondary" href="https://wa.me/972525449849?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0.%D7%AA%20%D7%91%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%90%D7%A6%D7%9C%20%D7%91%D7%9F%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C">שליחת וואטסאפ</a>
+            </div>
+            <div class="trust-strip" aria-label="נקודות אמון">
+              <div class="trust-item"><strong>דיסקרטי</strong>שיחה בטוחה, בלי לחץ ובלי חשיפה לא רצויה.</div>
+              <div class="trust-item"><strong>אישי</strong>תהליך שמותאם לאדם, למשפחה ולמציאות שלך.</div>
+              <div class="trust-item"><strong>בקצב שלך</strong>לא יוצאים לפני שזה מרגיש נכון.</div>
+            </div>
+          </div>
+
+          <div class="portrait-wrap">
+            <figure class="portrait">
+              <img src="https://standardhome.co.il/wp-content/uploads/2023/02/%D7%91%D7%9F-%D7%9E%D7%99%D7%9B%D7%90%D7%9C-1024x1019.jpeg" alt="בן מיכאל, מאמן אישי ליציאה מהארון">
+            </figure>
+            <div class="quote-card">
+              <p>"מגיע לך להיות אתה בכל מקום. לא ביום אחד, לא בכוח, אלא בדרך שנכונה לך."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="for-who-title">
+        <div class="section-inner split">
+          <div class="text-panel">
+            <p class="section-kicker">למי זה מתאים?</p>
+            <h2 id="for-who-title">למי שמרגיש שהארון כבר קטן עליו, אבל היציאה עדיין מפחידה.</h2>
+            <p>
+              לפעמים מבחוץ הכל נראה רגיל, אבל בפנים יש חיים של הסתרה: לחשוב לפני כל משפט,
+              למחוק חלקים מעצמך, לרצות את הסביבה, ולחכות לרגע מושלם שלא באמת מגיע.
+            </p>
+          </div>
+          <ul class="check-list">
+            <li><strong>אם אין לך עם מי לדבר</strong> על מה שקורה באמת.</li>
+            <li><strong>אם הפחד מתגובה של המשפחה</strong> משאיר אותך תקוע במקום.</li>
+            <li><strong>אם כבר ניסית "פשוט להמשיך"</strong> וזה נהיה כבד מדי.</li>
+            <li><strong>אם חשוב לך לתכנן</strong> את השיחה, הגבולות והצעדים הבאים.</li>
+            <li><strong>אם בא לך להרגיש חופשי</strong> בלי להיזרק לבד אל הלא נודע.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="steps" aria-labelledby="process-title">
+        <div class="section-inner">
+          <p class="section-kicker">איך התהליך נראה?</p>
+          <h2 id="process-title">לא דוחפים אותך החוצה. בונים איתך דרך.</h2>
+          <div class="step-list">
+            <article class="step">
+              <span class="step-number">1</span>
+              <h3>מדברים בלי מסכות</h3>
+              <p>נותנים מקום לפחד, לבושה, לשאלות ולרצון להיות סוף סוף אמיתי.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">2</span>
+              <h3>מבינים מה נכון לך</h3>
+              <p>ממפים מול מי, מתי ואיך נכון לשתף, ומה צריך כדי להרגיש יציב יותר.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">3</span>
+              <h3>מתכננים את הצעד</h3>
+              <p>בונים תוכנית רגישה ליציאה, לשיחות, לתגובות וליום שאחרי.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy-band" aria-labelledby="privacy-title">
+        <div class="section-inner">
+          <h2 id="privacy-title">הכל נשאר בינינו.</h2>
+          <p>
+            התהליך מיועד למרחב בטוח ודיסקרטי. לא חייבים לדעת הכל מראש, לא חייבים להתחייב לצעד גדול,
+            ולא מקבלים החלטות בשבילך. מתחילים משיחה אחת, ומבינים יחד מה נכון.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-title">
+        <div class="section-inner about-grid">
+          <div class="about-image">
+            <img src="https://standardhome.co.il/wp-content/uploads/2023/02/%D7%91%D7%9F-%D7%9E%D7%99%D7%9B%D7%90%D7%9C-1024x1019.jpeg" alt="בן מיכאל">
+          </div>
+          <div>
+            <p class="section-kicker">למה בן?</p>
+            <h2 id="about-title">כי הוא מכיר את הארון מבפנים.</h2>
+            <p>
+              בן יצא מהארון בעצמו, ומכיר מקרוב את הבדידות, את הגוש בגרון, את החשש מנידוי ואת הרגע שבו
+              מבינים שאי אפשר להמשיך לחיות חיים שהם לא שלך.
+            </p>
+            <p>
+              בתהליך איתו יש רגישות, עומק, חדות והרבה אנושיות. המטרה היא לא "להיות אמיץ" בכוח,
+              אלא לבנות חוסן, בהירות וביטחון כדי שתוכל לבחור את החיים שלך.
+            </p>
+            <a class="button button-primary" href="#contact">לקביעת שיחת היכרות</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-title">
+        <div class="section-inner">
+          <p class="section-kicker">שאלות שעולות הרבה</p>
+          <h2 id="faq-title">לפני שמדברים, מותר להתלבט.</h2>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3>האם חייבים להיות מוכנים לצאת מהארון?</h3>
+              <p>לא. אפשר להגיע גם כשאתה רק מבולבל, מתלבט או רוצה להבין מה בכלל נכון לך.</p>
+            </article>
+            <article class="faq-item">
+              <h3>האם התהליך מתאים גם אם המשפחה מורכבת?</h3>
+              <p>כן. דווקא במצבים רגישים חשוב לתכנן, לחזק גבולות ולהיערך לתגובות האפשריות.</p>
+            </article>
+            <article class="faq-item">
+              <h3>אפשר לעשות את זה אונליין?</h3>
+              <p>כן. אפשר לקיים שיחות אונליין או לתאם לפי האפשרויות הקיימות.</p>
+            </article>
+            <article class="faq-item">
+              <h3>מה קורה אחרי שאני משאיר פרטים?</h3>
+              <p>חוזרים אליך לשיחה קצרה ודיסקרטית, בודקים התאמה, ומחליטים יחד אם להמשיך.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="section-inner contact-box">
+          <div>
+            <p class="section-kicker">שיחת היכרות</p>
+            <h2 id="contact-title">רוצה לבדוק אם זה מתאים לך?</h2>
+            <p>
+              אפשר להשאיר פרטים או לשלוח וואטסאפ. אין צורך להסביר הכל בהודעה הראשונה.
+              מספיק לכתוב שהתעניינת באימון אצל בן.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://wa.me/972525449849?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0.%D7%AA%20%D7%91%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%90%D7%A6%D7%9C%20%D7%91%D7%9F%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C">שליחת וואטסאפ</a>
+              <a class="button button-secondary" href="tel:+972525449849">חיוג לסטנדרט</a>
+            </div>
+          </div>
+          <form action="#" method="post">
+            <label>
+              שם מלא
+              <input name="name" autocomplete="name" required>
+            </label>
+            <label>
+              טלפון
+              <input name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>
+              הודעה קצרה
+              <textarea name="message" placeholder="אפשר לכתוב רק: מתעניין/ת באימון אצל בן"></textarea>
+            </label>
+            <button class="button button-primary" type="submit">שליחה</button>
+            <p class="form-note">בגרסה החיה נחבר את הטופס ל-CRM / מייל / Marketingsmith ונמדוד המרות.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="section-inner">בן מיכאל | סטנדרט בית למאמנים | אימון אישי ליציאה מהארון</div>
+    </footer>
+  </div>
+</body>
+</html>
